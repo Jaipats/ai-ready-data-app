@@ -1,0 +1,34 @@
+# Databricks Apps configuration for AI Ready Data
+# This file defines how the app should be deployed in Databricks Apps
+
+# App metadata
+name: "AI Ready Data"
+description: "AI-powered data exploration and analysis platform"
+version: "1.0.0"
+
+# Runtime configuration
+command:
+  - "streamlit"
+  - "run"
+  - "app.py"
+  - "--server.port=8501"
+  - "--server.address=0.0.0.0"
+
+# Environment variables (optional)
+# env:
+#   - name: "STREAMLIT_SERVER_HEADLESS"
+#     value: "true"
+
+# Resource requirements (optional)
+# resources:
+#   requests:
+#     memory: "1Gi"
+#     cpu: "500m"
+#   limits:
+#     memory: "2Gi"
+#     cpu: "1000m"
+
+# Health check (optional)
+# health_check:
+#   path: "/health"
+#   port: 8501
