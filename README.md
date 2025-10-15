@@ -4,6 +4,7 @@ A modern, AI-powered data exploration and analysis platform built for Databricks
 
 ## 🚀 Features
 
+- **🔍 SQL Data Warehouse Explorer**: Query Databricks SQL warehouses directly with custom SQL
 - **📊 Interactive Data Exploration**: Upload and explore datasets with ease
 - **🤖 AI-Powered Analytics**: Leverage machine learning for predictive insights
 - **📈 Real-time Visualizations**: Create beautiful charts and dashboards
@@ -16,9 +17,14 @@ A modern, AI-powered data exploration and analysis platform built for Databricks
 ```
 AI Ready Data App
 ├── Frontend (Streamlit)
+│   ├── Welcome Dashboard
+│   ├── SQL Data Warehouse Explorer
+│   └── Data Analysis Tools
 ├── Backend Processing
 ├── AI/ML Models
 ├── Data Connectors
+│   ├── Databricks SQL
+│   └── Unity Catalog
 └── Databricks Runtime
 ```
 
@@ -47,6 +53,57 @@ pip install -r requirements.txt
 
 # Run the app locally
 streamlit run app.py
+```
+
+## 🔍 SQL Data Warehouse Explorer
+
+The app includes a powerful SQL query interface that allows you to:
+
+- **Connect** to your Databricks SQL warehouses
+- **Execute** custom SQL queries directly
+- **Explore** catalogs, schemas, and tables
+- **Visualize** query results interactively
+- **Export** data as CSV files
+- **Analyze** result statistics
+
+### SQL Query Features:
+
+#### Connection Setup
+- Configure Databricks workspace connection
+- Test connectivity before executing queries
+- Support for Unity Catalog integration
+
+#### Query Templates
+- **Show Tables**: List all tables in a schema
+- **List Catalogs**: View available catalogs
+- **List Schemas**: Browse schemas in catalogs
+- **Sample Data**: Quick data preview
+- **Custom Query**: Write your own SQL
+
+#### Results Analysis
+- Interactive data tables
+- Column statistics and data types
+- Export options (CSV download)
+- Query history and execution details
+
+### Example Queries:
+
+```sql
+-- List all tables in default schema
+SHOW TABLES IN main.default;
+
+-- Get sample data from a table
+SELECT * FROM main.default.customers LIMIT 100;
+
+-- Aggregate analysis
+SELECT
+    category,
+    COUNT(*) as total_orders,
+    SUM(amount) as total_revenue,
+    AVG(amount) as avg_order_value
+FROM main.sales.orders
+GROUP BY category
+ORDER BY total_revenue DESC;
 ```
 
 ## 📁 Project Structure
